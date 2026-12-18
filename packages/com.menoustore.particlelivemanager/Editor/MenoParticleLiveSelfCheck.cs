@@ -90,9 +90,9 @@ namespace Menou.ParticleLiveManager
                 Assert(profile.timeline.GetOutputTracks().OfType<AnimationTrack>().All(t => t.infiniteClip && AssetDatabase.GetAssetPath(t.infiniteClip) == AssetDatabase.GetAssetPath(profile.timeline)), "native recording clips saved in timeline");
                 Assert(profile.authoringControllers.Length == 3 && profile.authoringControllers.All(c => c && MenoParticleLiveAuthoringPlugin.IsAuthoring(c)), "owned category controllers created");
                 Assert(profile.timeline.GetOutputTracks().OfType<AnimationTrack>().All(t => ((Animator)director.GetGenericBinding(t)).runtimeAnimatorController.animationClips.Contains(t.infiniteClip)), "category controllers reference exact Recorded clips");
-                var recorded = profile.timeline.GetOutputTracks().OfType<AnimationTrack>().Single(t => t.name == "particle").infiniteClip;
-                var recordedBinding = EditorCurveBinding.FloatCurve("", typeof(GameObject), "m_IsActive");
-                AnimationUtility.SetEditorCurve(recorded, recordedBinding, new AnimationCurve(new Keyframe(0, 0), new Keyframe(40.91667f, 1)));
+                var directRecorded = profile.timeline.GetOutputTracks().OfType<AnimationTrack>().Single(t => t.name == "particle").infiniteClip;
+                var directRecordedBinding = EditorCurveBinding.FloatCurve("", typeof(GameObject), "m_IsActive");
+                AnimationUtility.SetEditorCurve(directRecorded, directRecordedBinding, new AnimationCurve(new Keyframe(0, 0), new Keyframe(40.91667f, 1)));
                 var unbuiltClone = UnityEngine.Object.Instantiate(avatar);
                 SceneManager.MoveGameObjectToScene(unbuiltClone, scene);
                 MenoParticleLiveAuthoringPlugin.StripControllers(unbuiltClone);
@@ -101,9 +101,9 @@ namespace Menou.ParticleLiveManager
                 Assert(!EditorUtility.IsPersistent(directController), "direct build controller is temporary");
                 Assert(directController.layers[0].stateMachine.states.Length == 2, "direct build has OFF and ON");
                 var directClip = (AnimationClip)directController.layers[0].stateMachine.states.Single(s => s.state.name == "ON").state.motion;
-                var directBinding = recordedBinding; directBinding.path = "ライブ/particle";
+                var directBinding = directRecordedBinding; directBinding.path = "ライブ/particle";
                 Assert(AnimationUtility.GetEditorCurve(directClip, directBinding).keys[1].time == 40.91667f, "latest Recorded key copied without snapshot export");
-                AnimationUtility.SetEditorCurve(recorded, recordedBinding, null);
+                AnimationUtility.SetEditorCurve(directRecorded, directRecordedBinding, null);
                 Assert(!unbuiltClone.GetComponentsInChildren<Animator>(true).Any(a => MenoParticleLiveAuthoringPlugin.IsAuthoring(a.runtimeAnimatorController)), "no runtime data still strips authoring references without exception");
                 Assert(profile.timeline.GetOutputTracks().OfType<AnimationTrack>().All(t => ((Animator)director.GetGenericBinding(t)).runtimeAnimatorController), "stripping unbuilt clone preserves source controllers");
                 UnityEngine.Object.DestroyImmediate(unbuiltClone);
