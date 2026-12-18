@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- Timeline内Recorded Clipを制作元として、Play/ビルド時に最新カーブを一時FXへ統合。別Live.animの手動更新を不要化。
+- 旧書き出しMAとの二重駆動を防止。既存Clipは保持。
+- ライブOFFで初期化し再ONで先頭から再生。Control Trackは変換せず保持。
+- 直接参照と旧出力切り離しの回帰チェックを追加。
+
 ## 0.1.0
 
 - Assets版から独立したVPMパッケージとして初回公開。
