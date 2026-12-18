@@ -16,10 +16,10 @@ Generatedフォルダ、制作設定、Scene、AnimationClip、Controllerは削�
 1. Unityメニュー「Meno Tools → パーティクルライブ制作」を開く。
 2. アバター・ライブ名・音源を指定し「制作を始める」。
 3. particle / skybox / FXのRecordedを編集する。TimelineとAnimationウィンドウの時間は連動する。
-4. アバターへ出力する演出は「アバター用データを作成・更新」で生成する。Sceneは手動保存。
+4. 「アバター用データを作成・更新」で直接参照を確認し、旧書き出しのMA接続を解除する。以後はPlay/ビルド時に最新Recorded ClipをFXへ統合するため、別Live.animの手動更新は不要。Sceneは手動保存。
 
-音源はデフォルトONで、親のライブのON/OFFに従う。制作ControllerとDirectorは出力用コピーから除外する。
-既存MA設定・ライブON/OFF・ワールド固定を維持する。自動生成Controllerだけを更新し、旧出力は保持する。
+音源はデフォルトONで、親のライブのON/OFFに従う。制作ControllerのMotionはTimeline内Clipを直接参照する。ビルド時のみ一時Clip/Controllerへパスを変換しMAでFXへ統合してから、子Animatorの制作Controller割り当てを外す。元Assetは変更しない。
+既存MA設定・ライブON/OFF・ワールド固定を維持する。ビルド用Controllerは一時生成し、旧出力は削除せず保持する。
 既存のControllerがある項目は自動上書きしない。完成した既存作品の一括取り込みは未対応。
 Control TrackによるParticleSystemシミュレーションは手動プレビュー専用で、自動変換しない。
 Transform、ブレンド、速度変更、ループなどV1で再現できない条件は書き出し前に拒否する。

@@ -151,7 +151,7 @@ namespace Menou.ParticleLiveManager
             if (result.Count == 0 && !profile.audio) throw new InvalidOperationException("音源も書き出せる演出もありません。音源を指定するか、Timelineで演出を録画してください。Control Trackは手動プレビュー専用です。");
             var existing = MenoParticleLiveManagerWindow.Resolve<ModularAvatarMergeAnimator>(profile.mergeId);
             if (!existing && !string.IsNullOrEmpty(profile.mergeId)) throw new InvalidOperationException("生成MA参照を解決できません。Sceneを確認してください。");
-            if (existing && (existing.transform.parent != root.transform || existing.animator != profile.generatedController || existing.relativePathRoot.Get(existing) != root || existing.pathMode != MergeAnimatorPathMode.Relative || existing.layerType != VRCAvatarDescriptor.AnimLayerType.FX || existing.mergeAnimatorMode != MergeAnimatorMode.Append))
+            if (existing && (existing.transform.parent != root.transform || existing.animator && existing.animator != profile.generatedController || existing.relativePathRoot.Get(existing) != root || existing.pathMode != MergeAnimatorPathMode.Relative || existing.layerType != VRCAvatarDescriptor.AnimLayerType.FX || existing.mergeAnimatorMode != MergeAnimatorMode.Append))
                 throw new InvalidOperationException("生成MAが手動変更されています。自動更新を中止しました。");
             var protectedKeys = new HashSet<string>();
             foreach (var other in root.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Where(m => m != existing && m.animator))
@@ -194,6 +194,30 @@ namespace Menou.ParticleLiveManager
             return "生成可能: " + bindings.Count + "カーブ\n" + notes;
         }
         public static string Generate(GameObject root, PlayableDirector director, MenoParticleLiveProfile profile)
+        {
+            Collect(root, director, profile, out var notes);
+            foreach (var track in profile.timeline.GetOutputTracks().OfType<AnimationTrack>().Where(t => !t.mutedInHierarchy))
+            {
+                var animator = director.GetGenericBinding(track) as Animator;
+                if (!track.infiniteClip && track.GetClips().Any())
+                    throw new InvalidOperationException("直接参照方式はRecorded Clipを使用してください: " + track.name);
+                if (!animator || !track.infiniteClip) continue;
+                var controller = animator.runtimeAnimatorController as AnimatorController;
+                if (!MenoParticleLiveAuthoringPlugin.IsAuthoring(controller) || controller.layers.Length != 1 || controller.layers[0].stateMachine.states.Length != 1 || controller.layers[0].stateMachine.states[0].state.motion != track.infiniteClip)
+                    throw new InvalidOperationException("Recorded Clipの直接参照を確認してください: " + track.name);
+            }
+            var previous = MenoParticleLiveManagerWindow.Resolve<ModularAvatarMergeAnimator>(profile.mergeId);
+            if (previous && previous.animator)
+            {
+                Undo.RecordObject(previous, "Disconnect exported snapshot");
+                previous.animator = null;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(previous);
+                EditorSceneManager.MarkSceneDirty(root.scene);
+            }
+            return "直接参照の接続を確認しました。Play/ビルド時に最新Recorded ClipをFXへ統合します。別Clipの書き出しは不要です。\n" + notes;
+        }
+        // Explicit legacy snapshot export, retained for existing diagnostic tests only.
+        internal static string ExportSnapshot(GameObject root, PlayableDirector director, MenoParticleLiveProfile profile)
         {
             var bindings = Collect(root, director, profile, out var notes);
             var folder = OutputFolder(profile);
