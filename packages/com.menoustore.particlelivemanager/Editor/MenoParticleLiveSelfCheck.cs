@@ -161,7 +161,12 @@ namespace Menou.ParticleLiveManager
                 Assert(firstController.parameters.Single().name == "パーティクルライブSW", "reuse existing switch");
                 var buildClone = UnityEngine.Object.Instantiate(avatar);
                 SceneManager.MoveGameObjectToScene(buildClone, scene);
+                var retiredMerge = buildClone.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Single(m => m.animator == firstController);
+                var retiredObject = retiredMerge.gameObject;
+                retiredMerge.animator = null; // Reproduce migration from the previous null-only disconnect.
                 MenoParticleLiveAuthoringPlugin.StripControllers(buildClone);
+                Assert(retiredObject && !retiredObject.GetComponent<ModularAvatarMergeAnimator>(), "owned empty merge removed, GameObject retained");
+                Assert(!buildClone.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Any(m => !m.animator), "no empty merge left for MA validation");
                 Assert(buildClone.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Any(m => m.animator && m.animator.name == "MenoLive_DirectBuild"), "Recorded clips integrated before stripping");
                 Assert(!buildClone.GetComponentsInChildren<Animator>(true).Any(a => MenoParticleLiveAuthoringPlugin.IsAuthoring(a.runtimeAnimatorController)), "build clone has no authoring controller references");
                 Assert(!buildClone.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Any(m => m.animator == firstController), "build clone disconnects old snapshot to prevent double driving");

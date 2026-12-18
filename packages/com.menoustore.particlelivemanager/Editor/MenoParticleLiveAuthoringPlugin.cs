@@ -29,8 +29,19 @@ namespace Menou.ParticleLiveManager
                 foreach (var label in group.SelectMany(a => AssetDatabase.GetLabels(a.runtimeAnimatorController)).Where(l => l.StartsWith(OwnerPrefix)).Distinct())
                 {
                     var profile = AssetDatabase.LoadAssetAtPath<MenoParticleLiveProfile>(AssetDatabase.GUIDToAssetPath(label.Substring(OwnerPrefix.Length)));
-                    if (profile && profile.generatedController)
-                        foreach (var old in root.GetComponentsInChildren<ModularAvatarMergeAnimator>(true).Where(m => m != canonical && m.animator == profile.generatedController)) old.animator = null;
+                    if (!profile) continue;
+                    var sourceRoot = MenoParticleLiveManagerWindow.Resolve<GameObject>(profile.rootId);
+                    var sourceMerge = MenoParticleLiveManagerWindow.Resolve<ModularAvatarMergeAnimator>(profile.mergeId);
+                    // Resolve the exact owned source connection into this build clone. Do not remove
+                    // unrelated empty components, or other users of the same controller.
+                    if (sourceRoot && sourceMerge && sourceMerge.transform.parent == sourceRoot.transform &&
+                        (!sourceMerge.animator || sourceMerge.animator == profile.generatedController))
+                    {
+                        var oldTransform = root.Find(AnimationUtility.CalculateTransformPath(sourceMerge.transform, sourceRoot.transform));
+                        var old = oldTransform ? oldTransform.GetComponent<ModularAvatarMergeAnimator>() : null;
+                        if (old && old != canonical && (!old.animator || old.animator == profile.generatedController))
+                            UnityEngine.Object.DestroyImmediate(old);
+                    }
                 }
                 var live = new AnimationClip { name = "MenoLive_BuildOnly", frameRate = 60 };
                 var reset = new AnimationClip { name = "MenoLive_ResetBuildOnly", frameRate = 60 };

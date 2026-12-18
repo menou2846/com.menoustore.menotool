@@ -591,6 +591,27 @@
           },
           "url": "https://raw.githubusercontent.com/menou2846/com.menoustore.menotool/master/Releases/com.menoustore.particlelivemanager-0.1.0.zip",
           "zipSHA256": "4064cfb0ff672825971e7ffc6a02cc0fdd27eccdc32412f3fb548d07f7842e5b"
+        },
+        "0.1.1": {
+          "name": "com.menoustore.particlelivemanager",
+          "version": "0.1.1",
+          "displayName": "[menotool] Particle Live Manager",
+          "description": "アバターのパーティクルライブ制作を支援するEditor拡張。項目別Recorded、Timeline音源プレビュー、MA用FX生成。",
+          "unity": "2022.3",
+          "author": {
+            "name": "menou-store",
+            "url": "https://github.com/menou2846"
+          },
+          "dependencies": {
+            "com.unity.timeline": "1.7.6"
+          },
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.10.5 <4.0.0-a",
+            "nadena.dev.modular-avatar": ">=1.18.7 <2.0.0-a",
+            "nadena.dev.ndmf": ">=1.14.8 <2.0.0-a"
+          },
+          "url": "https://raw.githubusercontent.com/menou2846/com.menoustore.menotool/master/Releases/com.menoustore.particlelivemanager-0.1.1.zip",
+          "zipSHA256": "8490e083c7458cce616dd8f83e5df8061795408b5e34e57fcb0b3d587eae10d1"
         }
       }
     }

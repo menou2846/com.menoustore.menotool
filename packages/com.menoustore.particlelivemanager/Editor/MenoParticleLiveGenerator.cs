@@ -207,11 +207,13 @@ namespace Menou.ParticleLiveManager
                     throw new InvalidOperationException("Recorded Clipの直接参照を確認してください: " + track.name);
             }
             var previous = MenoParticleLiveManagerWindow.Resolve<ModularAvatarMergeAnimator>(profile.mergeId);
-            if (previous && previous.animator)
+            if (previous)
             {
-                Undo.RecordObject(previous, "Disconnect exported snapshot");
-                previous.animator = null;
-                PrefabUtility.RecordPrefabInstancePropertyModifications(previous);
+                Undo.DestroyObjectImmediate(previous);
+                Undo.RecordObject(profile, "Remove retired merge reference");
+                profile.mergeId = "";
+                EditorUtility.SetDirty(profile);
+                AssetDatabase.SaveAssetIfDirty(profile);
                 EditorSceneManager.MarkSceneDirty(root.scene);
             }
             return "直接参照の接続を確認しました。Play/ビルド時に最新Recorded ClipをFXへ統合します。別Clipの書き出しは不要です。\n" + notes;
