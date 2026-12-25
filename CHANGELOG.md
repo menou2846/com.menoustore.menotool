@@ -1,5 +1,9 @@
 # Changelog
 
+## 共通認証の対応範囲を拡大 - 2026-12-26
+
+- **Color Variant Applier**(v1.1.3) / **PhysBone Auto Binder**(v1.2.1) / **Folder GUID Duplicator**(v1.2.2): 共通認証`com.menoustore.license`の指定を`1.0.0`固定から`>=1.0.0 <2.0.0`に変更。認証を1.0.1以降へ更新しても競合警告が出ないようにした。機能・コードの変更なし
+
 ## Particle Live Randomizer 0.1.1 - 2026-12-26
 
 - 無料配布。VRChat SDK Builderが設定コンポーネントを削除対象とする問題を修正。ビルド用Seedの設定とコンポーネント除去を維持。
