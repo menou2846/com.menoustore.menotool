@@ -1,5 +1,14 @@
 # Changelog
 
+## Particle Live Randomizer 0.1.1 - 2026-12-26
+
+- 無料配布。VRChat SDK Builderが設定コンポーネントを削除対象とする問題を修正。ビルド用Seedの設定とコンポーネント除去を維持。
+- UnityでSelf Test、実アバターの事前検証、Preview SceneでのSDKビルド前処理を確認。VCC GUIからの導入と本番アバターのBuild & Testは未検証。
+
+## Particle Live Randomizer 0.1.0 - 2026-12-26
+
+- 初回公開。Unity Play中の固定SeedとVRChatアバタービルド時のAuto Random Seedを対象Particleに適用。
+
 ## [2.15.0] - 2026-11-19
 
 - **Hierarchy Visualizer**(v1.4.0): ワールドプロジェクトでも導入できるように変更。依存を`com.vrchat.avatars`から`com.vrchat.base`(アバター/ワールド共通SDK)に変更し、未使用だったAvatars SDKへの参照を削除。PhysBone/Collider/VRC Constraintの色分けはワールドでもそのまま動く

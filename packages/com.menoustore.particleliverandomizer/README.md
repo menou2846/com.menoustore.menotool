@@ -1,6 +1,10 @@
 # Meno Particle Live Randomizer
 
-Unity 2022.3.22f1 / Timeline 1.7.6 / NDMF 1.14.8 / Modular Avatar 1.18.7向け。
+Unity 2022.3 / Timeline 1.7.6 / NDMF 1.14.8以降 / VRChat SDK - Avatars 3.10.5以降。SDK 3.10.6のEditorで修正を確認。
+
+## 0.1.1
+
+VRChat SDK Builderの事前検証で設定コンポーネントが削除対象になる問題を修正。Unity Editor内でSDKのIEditorOnlyを実装し、NDMFによるビルド用Seed設定とコンポーネント除去を維持します。
 
 ## 使い方
 

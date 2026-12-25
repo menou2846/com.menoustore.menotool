@@ -7,6 +7,9 @@ namespace MenouStore.ParticleLive
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(-32000)]
     public sealed class MenoParticleLiveRandomizer : MonoBehaviour
+#if UNITY_EDITOR
+        , VRC.SDKBase.IEditorOnly
+#endif
     {
         public enum TargetScope { AllParticlesUnderAvatar, SpecifiedRoots }
 

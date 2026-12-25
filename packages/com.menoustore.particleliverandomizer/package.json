@@ -1,6 +1,6 @@
 {
     "name":  "com.menoustore.particleliverandomizer",
-    "version":  "0.1.0",
+    "version":  "0.1.1",
     "displayName":  "[menotool] Particle Live Randomizer",
     "description":  "Randomizes fixed particle seeds in Unity Play Mode and enables automatic seeds on VRChat avatar build targets.",
     "unity":  "2022.3",
