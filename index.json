@@ -614,6 +614,26 @@
           "zipSHA256": "8490e083c7458cce616dd8f83e5df8061795408b5e34e57fcb0b3d587eae10d1"
         }
       }
+    },
+    "com.menoustore.particleliverandomizer": {
+      "versions": {
+        "0.1.0": {
+          "name": "com.menoustore.particleliverandomizer",
+          "version": "0.1.0",
+          "displayName": "[menotool] Particle Live Randomizer",
+          "description": "Randomizes fixed particle seeds in Unity Play Mode and enables automatic seeds on VRChat avatar build targets.",
+          "unity": "2022.3",
+          "dependencies": {
+            "com.unity.timeline": "1.7.6"
+          },
+          "vpmDependencies": {
+            "com.vrchat.avatars": ">=3.10.5 <4.0.0-a",
+            "nadena.dev.ndmf": ">=1.14.8 <2.0.0-a"
+          },
+          "url": "https://raw.githubusercontent.com/menou2846/com.menoustore.menotool/master/Releases/com.menoustore.particleliverandomizer-0.1.0.zip",
+          "zipSHA256": "0caa5851b0137e699892943e008f3ab085e35511b4d5d1f2a16c02a662f643e0"
+        }
+      }
     }
   }
 }

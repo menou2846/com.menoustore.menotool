@@ -1,0 +1,11 @@
+{
+  "name": "MenouStore.ParticleLive.Randomizer.Editor",
+  "rootNamespace": "MenouStore.ParticleLive.Editor",
+  "references": [
+    "MenouStore.ParticleLive.Randomizer",
+    "nadena.dev.ndmf",
+    "nadena.dev.ndmf.runtime",
+    "Unity.Timeline"
+  ],
+  "includePlatforms": ["Editor"]
+}
