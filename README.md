@@ -2,7 +2,7 @@
 
 menou-store が公開しているUnity / VRChat向け制作ツール集です。衣装・アバター制作、共通制作・編集補助、パーティクルライブ制作のツールをVCCから個別に導入できます。GitHubアカウントは不要です。
 
-- このリポジトリ：[使い方ガイド](docs/usage.md) / [VCC導入方法](#vccvrchat-creator-companionでの導入方法) / [配布パッケージ一覧](index.json) / [更新履歴](CHANGELOG.md)
+- このリポジトリ：[使い方ガイド](docs/usage.md) / [VCC導入方法](#vccvrchat-creator-companionでの導入方法) / [更新履歴](CHANGELOG.md)
 - ワールド向けツール・ギミック：[Meno World Tools](https://github.com/menou2846/com.menoustore.worldtools)
 - FANBOX限定機能の共通認証：[Meno License Auth](https://github.com/menou2846/com.menoustore.license)
 
@@ -35,7 +35,7 @@ menou-store が公開しているUnity / VRChat向け制作ツール集です。
 | 🔓 無料 | **[Particle Live Manager](docs/usage.md#particle-live-manager)** | アバターのパーティクルライブ制作を支援するEditor拡張。項目別のRecorded編集、Timeline音源プレビュー、Modular Avatar用FXの自動生成(Modular Avatar / NDMFが必要・初期版) |
 | 🔓 無料 | **[Particle Live Randomizer](docs/usage.md#particle-live-randomizer)** | Unity Play中の固定SeedとVRChatアバタービルド時のAuto Random Seedを切り替えるEditor拡張 |
 
-必要なものだけ個別にインストールできます。対応バージョン・正確なパッケージID・現在の依存関係は [VPM index](index.json) を参照してください。
+必要なものだけ個別にインストールできます。必要な環境は[依存関係](#依存関係)を参照してください。
 
 > 🔒が付いているFANBOX限定ツールを使うには、パスワード認証用に以下の`com.menoustore.license`リポジトリ**も**VCCに追加してください(このリポジトリ単体はインストールしても何も機能しません。上記🔒ツールの依存パッケージとして自動で入ります):
 > ```
@@ -81,6 +81,7 @@ git push origin v1.2.0
 - Thumbnail Capture：Post Processing Stack v2 (`com.unity.postprocessing` 3.2.2)。VRChat SDK不要。
 - Particle Live Manager：VRChat SDK - Avatars 3.10.5以降、Timeline 1.7.6、Modular Avatar 1.18.7以降、NDMF 1.14.8以降。
 - Particle Live Randomizer：VRChat SDK - Avatars 3.10.5以降、Timeline 1.7.6、NDMF 1.14.8以降。
-- その他のツールも含め、詳細な依存バージョン範囲は各 `package.json` / [index.json](index.json) を確認してください。
+- Color Variant Applier / Folder GUID Duplicator：共通認証のみ。
+- Object Name Cleanup / Armature Path Checker / Prefab Grid Placer：追加の依存なし。
 
 **ドキュメントのみの変更では配布タグやPublishワークフローを実行しないでください。**
