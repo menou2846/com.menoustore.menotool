@@ -60,19 +60,6 @@ https://raw.githubusercontent.com/menou2846/com.menoustore.menotool/master/index
 
 全ツールの使い方は[使い方ガイド](docs/usage.md)にまとめています。
 
-## 開発者向け: 新バージョンの出し方
-
-1. 変更したいパッケージの `packages/<name>/package.json` の `version` を上げてcommit・push
-2. バージョンタグを作成してpush(全パッケージまとめてリリースされます)
-
-```bash
-git tag v1.2.0
-git push origin v1.2.0
-```
-
-3. GitHub Actions(`.github/workflows/publish.yml`)が全パッケージをzip化し、`index.json` を更新します
-4. `Actions` タブでワークフローが成功していることを確認してください
-
 ## 依存関係
 
 - Unity 2022.3以降。SDKやその他の依存関係はパッケージごとに異なります。
@@ -83,5 +70,3 @@ git push origin v1.2.0
 - Particle Live Randomizer：VRChat SDK - Avatars 3.10.5以降、Timeline 1.7.6、NDMF 1.14.8以降。
 - Color Variant Applier / Folder GUID Duplicator：共通認証のみ。
 - Object Name Cleanup / Armature Path Checker / Prefab Grid Placer：追加の依存なし。
-
-**ドキュメントのみの変更では配布タグやPublishワークフローを実行しないでください。**
